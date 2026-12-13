@@ -10,5 +10,18 @@ jobs:
         run: echo "hi,this is hiti writing my first work-flow"
      -  name: checking os-release for githubhosted runner
         run: cat /etc/os-release
-
+     -  name: Calling sleep
+        run: sleep 20
+  job2:
+     name: JOB2
+     runs-on: ubuntu-latest
+     steps:
+       -  name: Checking the hostname for runner
+          run: hostname
+       -  name: running multiple command
+          run: |
+           echo "hello,this is hiti,writing second step"
+           echo "using multiline"
+           sleep 20
+     
 
