@@ -1,9 +1,9 @@
 name: my-second-workflow
 on: 
-    schedule:
+     schedule:
        - cron: "*/5 * * * *"
-    workflow_dispatch: 
-    push:
+     workflow_dispatch: 
+     push:
 
 jobs:
     job1:
