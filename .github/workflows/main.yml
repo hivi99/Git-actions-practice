@@ -23,5 +23,17 @@ jobs:
            echo "hello,this is hiti,writing second step"
            echo "using multiline"
            sleep 20
-     
-
+  job3:
+    name: job3
+    needs: job1
+    runs-on: ubuntu-latest
+    steps:
+      -  name: job with single dependency
+         run: sleep 10
+  job4:
+     name: job4
+     needs: [job1,job2,job3]
+     runs-on: ubuntu-latest
+     steps:
+       -  name: running job with multiple dependencies
+          run: sleep 10
