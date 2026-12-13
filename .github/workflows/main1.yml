@@ -1,0 +1,39 @@
+name: my-second-workflow
+on: push
+
+jobs:
+    job1:
+      name: job1
+      runs-on: ubuntu-latest
+      steps:
+        -  name: Writing second workflow
+           run: echo "hello , this is hiti, trying to write my second workflow all bymyself"
+        -  name: Activating sleep function
+           run: sleep 10
+    job2: 
+        name: job2
+        runs-on: windows-latest
+        steps:
+          -  name: trying to write a multi line comment
+             run: |
+               echo "Wrting multline command"
+               echo "hello here"
+    job3:
+       name: job3
+       needs: job1
+       runs-on: windows-latest
+       steps:
+         -  name: writing single valued dependency
+            run:  sleep 10
+         -  name: Getting runner info
+            shell: pwsh
+            run: get-computerinfo
+    job4:
+       name: job4
+       runs-on: windows-latest
+       needs: [job1,job2,job3]
+       steps:
+         -  name  : writing multivalued dependency
+            run : sleep 10
+         -  name: checking runner info but for macOs ,to ensure we get runner info irrespective of os type
+            run: sw_vers
