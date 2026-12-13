@@ -1,0 +1,14 @@
+name: my-first-workflow
+on: push
+
+jobs:
+  job1:
+   name: JOB1
+   runs-on: ubuntu-latest
+   steps:
+     -  name: running linux command through here
+        run: echo "hi,this is hiti writing my first work-flow"
+     -  name: checking os-release for githubhosted runner
+        run: cat /etc/os-release
+
+
