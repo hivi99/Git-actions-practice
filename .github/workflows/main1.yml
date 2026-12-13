@@ -35,5 +35,4 @@ jobs:
        steps:
          -  name  : writing multivalued dependency
             run : sleep 10
-         -  name: checking runner info but for macOs ,to ensure we get runner info irrespective of os type
-            run: sw_vers
+       
