@@ -49,4 +49,19 @@ jobs:
             ./myartifact.txt
             artifacts/
             !**/mylist3.txt
-            
+  job3:
+    name: job-3
+    runs-on: windows-latest
+    steps:
+      - name: Running commands
+        run: |
+         pwd
+         ls -ltr
+      - name: Learning to download an artifact
+        uses: actions/download-artifact@v7.0.2
+        with:
+         name: download_single_artifact
+      - name: Checking output
+        run: |
+         pwd
+         ls -ltr
