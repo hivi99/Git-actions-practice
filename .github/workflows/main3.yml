@@ -37,6 +37,13 @@ jobs:
            path: |
             ./myartifact.txt
             artifacts/
-            #to exlude a specific file we use !**
+            /mylist3.txt
+       #to exlude a specific file we use !**
+      - name: Upload_from_multiple_paths_with_exclusions
+        uses: actions/upload-artifact@v7.0.2
+        with:
+           path: |
+            ./myartifact.txt
+            artifacts/
             !**/mylist3.txt
             
