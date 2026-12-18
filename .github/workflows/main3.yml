@@ -16,8 +16,27 @@ jobs:
       - name: Creating my artifactfile
         run: |
          echo "pwd" >> myartifact.txt
-      - name: Upload a build atifact
+         mkdir artifacts
+         echo 'hostname' >> artifacts/mylist.txt
+         echo "hello world" >> artifacts/mylist2.txt
+         echo "just a bit bored" >> artifacts/mylist3.txt
+      - name: Upload a build artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-         name: my_action
+         name: Upload_a_single_file
          path: ./myartifact.txt
+      - name: Upload a directory
+        uses: actions/upload-artifact@v7.0.2
+        with: 
+         name: Upload_to_directory
+         
+         path: artifacts/
+      - name: Upload_from_multiple_paths
+        uses: actions/upload-artifact@v7.0.2
+        with:
+           path: |
+            ./myartifact.txt
+            artifacts/
+            #to exlude a specific file we use !**
+            !**/mylist3.txt
+            
