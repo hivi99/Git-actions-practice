@@ -51,7 +51,7 @@ jobs:
             !**/mylist3.txt
   job3:
     name: job-3
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Running commands
         run: |
