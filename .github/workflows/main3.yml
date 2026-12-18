@@ -34,14 +34,17 @@ jobs:
       - name: Upload_from_multiple_paths
         uses: actions/upload-artifact@v7.0.2
         with:
+           name: Upload_from_multiple_path
+           # to exlude a specific file we use !**
            path: |
-            ./myartifact.txt
-            artifacts/
+              ./myartifact.txt
+              artifacts/
             
        #to exlude a specific file we use !**
       - name: Upload_from_multiple_paths_with_exclusions
         uses: actions/upload-artifact@v7.0.2
         with:
+           name: Upload_from_multiple_paths_with_exclusion
            path: |
             ./myartifact.txt
             artifacts/
