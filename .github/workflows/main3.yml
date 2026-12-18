@@ -60,7 +60,7 @@ jobs:
       - name: Learning to download an artifact
         uses: actions/download-artifact@v8.0.2
         with:
-         name: download_single_artifact
+         name: Upload_a_single_file
       - name: Checking output
         run: |
          pwd
