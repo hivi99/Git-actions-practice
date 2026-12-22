@@ -69,7 +69,7 @@ jobs:
   job4:
     name: job4
     needs: job2
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
      - name: Downlaoding artifact from directory
        run: |
@@ -88,7 +88,7 @@ jobs:
   job5:
      name: job5
      needs: [job1,job2]
-     runs-on: windows-latest
+     runs-on: ubuntu-latest
      steps:
       - name: Checking previous output and creating directory to store my files
         run:  |
