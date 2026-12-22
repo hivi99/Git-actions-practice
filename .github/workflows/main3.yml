@@ -51,6 +51,7 @@ jobs:
             !**/mylist3.txt
   job3:
     name: job-3
+    needs: job1
     runs-on: ubuntu-latest
     steps:
       - name: Running commands
@@ -65,3 +66,38 @@ jobs:
         run: |
          pwd
          ls -ltr
+  job4:
+    name: job4
+    needs: job2
+    runs-on: windows-latest
+    steps:
+     - name: Downlaoding artifact from directory
+       run: |
+        pwd 
+        ls -ltr
+     - name: downloading from directory
+       uses: actions/download-artifact@v8.0.2
+       with:
+         name:  Upload_to_directory
+     - name: checking output
+       run: |
+           pwd
+           ls -ltr
+     
+      #now lets dowload using custom path...letss goooo
+  job5:
+     name: job5
+     needs: [job1,job2]
+     runs-on: windows-latest
+     steps:
+      - name: Checking previous output and creating directory to store my files
+        run:  |
+           pwd
+           ls -ltr
+           mkdir -p my_dir
+      - name: Downloading to a custom path
+        uses: actions/download-artifact@v8.0.2
+        with:
+         name: Upload_to_directory
+         path: my_dir
+       
