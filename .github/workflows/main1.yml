@@ -22,6 +22,7 @@ jobs:
                run: |
                 echo "Wrting multline command"
                 echo "hello here"
+          
      job3:
           name: job3
           needs: job1
@@ -39,4 +40,5 @@ jobs:
           steps:
             -  name: writing multivalued dependency
                run: sleep 10
-       
+            -  name: Writing step to fail job4 to test PR merge request button
+               run: exit 1
