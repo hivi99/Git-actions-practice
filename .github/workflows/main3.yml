@@ -94,6 +94,7 @@ jobs:
            ls -ltr
      
       #now lets dowload using custom path...letss goooo
+      # remember for name in the with section of download use the name you used during upload time!
   job5:
      name: job5
      needs: [job1,job2]
