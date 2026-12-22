@@ -40,5 +40,4 @@ jobs:
           steps:
             -  name: writing multivalued dependency
                run: sleep 10
-            -  name: Writing step to fail job4 to test PR merge request button
-               run: exit 1
+            
