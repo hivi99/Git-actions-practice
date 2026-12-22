@@ -1,6 +1,14 @@
 name: my-third-workflow
 
-on: push
+on: 
+ push:
+  branches:
+   - main
+   - dev 
+   - 'new-feature-*'
+#using 'new-feature-*' means to run on any branch that begin with new-feature- ie
+#new-feature-1 or new-feature-2 for example, the above set up helps to run workflow only 
+#desired branch
 
 jobs:
   job1:
@@ -85,6 +93,7 @@ jobs:
            ls -ltr
      
       #now lets dowload using custom path...letss goooo
+      # remember for name in the with section of download use the name you used during upload time!
   job5:
      name: job5
      needs: [job1,job2]
