@@ -9,7 +9,7 @@ on:
 #using 'new-feature-*' means to run on any branch that begin with new-feature- ie
 #new-feature-1 or new-feature-2 for example, the above set up helps to run workflow only 
 #desired branch
-
+#checking if it triggers multiple branches
 jobs:
   job1:
     name: job-1
